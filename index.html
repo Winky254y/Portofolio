@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Wilson Ndungu's futuristic cyberpunk portfolio showcasing software engineering, mobile development, UI/UX design, and networking expertise." />
+    <title>Wilson Ndungu | Cyberpunk Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body class="bg-black text-white overflow-x-hidden">
+    <div id="preloader" class="fixed inset-0 flex items-center justify-center bg-[#050505] z-50">
+      <div class="loader ring"></div>
+      <div class="mt-6 text-center text-sm text-[#9d9dff] uppercase tracking-[0.35em]">Initiating system...</div>
+    </div>
+
+    <div id="background-canvas" class="fixed inset-0 pointer-events-none"></div>
+
+    <header class="relative z-20 px-6 py-5 sm:px-10 lg:px-14">
+      <nav class="flex items-center justify-between text-sm uppercase tracking-[0.22em] text-[#9d9dff]">
+        <div class="font-bold text-lg text-cyan-300">WILSON NDUNGU</div>
+        <div class="flex items-center gap-4">
+          <a href="#projects" class="hover:text-cyan-200 transition">Projects</a>
+          <a href="#about" class="hover:text-cyan-200 transition">About</a>
+          <a href="#contact" class="hover:text-cyan-200 transition">Contact</a>
+          <button id="theme-toggle" class="rounded-full border border-white/10 px-4 py-2 text-xs tracking-[0.3em] hover:border-cyan-400/50 transition">Dark</button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="relative z-10">
+      <section id="hero" class="relative min-h-screen flex items-center overflow-hidden px-6 sm:px-10 lg:px-14">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(0,255,255,0.18),_transparent_38%),radial-gradient(circle_at_bottom_right,_rgba(157,0,255,0.16),_transparent_28%)] pointer-events-none"></div>
+        <div class="container mx-auto grid gap-12 lg:grid-cols-[1.15fr_0.85fr] items-center py-20">
+          <div class="space-y-8 lg:pr-8">
+            <div class="inline-flex items-center gap-3 rounded-full border border-cyan-400/30 bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.28em] text-cyan-200 backdrop-blur-xl shadow-[0_20px_90px_rgba(0,255,255,0.1)]">
+              <span class="h-2 w-2 rounded-full bg-[#00FFFF] shadow-[0_0_24px_rgba(0,255,255,0.65)]"></span>
+              Cyberpunk Portfolio | Nairobi, Kenya
+            </div>
+
+            <div class="space-y-4">
+              <h1 class="text-5xl sm:text-6xl font-extrabold leading-tight tracking-[-0.05em] text-white">
+                Wilson Ndungu<br />Future Software Engineer
+              </h1>
+              <p class="max-w-2xl text-lg text-slate-300 sm:text-xl">A visionary Computer Science student from Thika creating premium mobile experiences, cutting-edge UI/UX systems, and future-ready software solutions.</p>
+            </div>
+
+            <div class="relative overflow-hidden rounded-[32px] border border-white/10 bg-[#0b0b0c]/80 p-8 shadow-[0_30px_120px_rgba(0,0,0,0.35)] backdrop-blur-2xl">
+              <div class="absolute -left-10 top-12 h-28 w-28 rounded-full border border-cyan-400/20 bg-cyan-500/10 blur-2xl"></div>
+              <div class="absolute -right-10 bottom-8 h-24 w-24 rounded-full border border-purple-400/20 bg-purple-500/10 blur-2xl"></div>
+              <div class="mb-6 flex flex-wrap items-center gap-4 text-xs uppercase tracking-[0.28em] text-slate-300">
+                <span class="inline-flex items-center gap-2 rounded-full bg-[#050505]/80 px-3 py-2 border border-white/10">Tech Innovator</span>
+                <span class="inline-flex items-center gap-2 rounded-full bg-[#050505]/80 px-3 py-2 border border-white/10">Problem Solver</span>
+                <span class="inline-flex items-center gap-2 rounded-full bg-[#050505]/80 px-3 py-2 border border-white/10">Learning First</span>
+              </div>
+              <div class="grid gap-4 sm:grid-cols-3">
+                <div class="rounded-3xl border border-white/10 bg-[#060607]/90 p-5 text-center shadow-[0_25px_60px_rgba(0,255,255,0.08)]">
+                  <p class="text-4xl font-bold text-cyan-300">+4</p>
+                  <p class="text-xs uppercase tracking-[0.28em] text-slate-400">Certifications</p>
+                </div>
+                <div class="rounded-3xl border border-white/10 bg-[#060607]/90 p-5 text-center shadow-[0_25px_60px_rgba(157,0,255,0.08)]">
+                  <p class="text-4xl font-bold text-purple-300">10+</p>
+                  <p class="text-xs uppercase tracking-[0.28em] text-slate-400">Projects</p>
+                </div>
+                <div class="rounded-3xl border border-white/10 bg-[#060607]/90 p-5 text-center shadow-[0_25px_60px_rgba(0,191,255,0.08)]">
+                  <p class="text-4xl font-bold text-sky-300">+120</p>
+                  <p class="text-xs uppercase tracking-[0.28em] text-slate-400">Learning Hours</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-4">
+              <a href="#contact" class="btn-primary">Contact Me</a>
+              <a href="#projects" class="btn-secondary">View Projects</a>
+              <a href="#" class="btn-outline">Download CV</a>
+            </div>
+          </div>
+
+          <div class="relative flex justify-center lg:justify-end">
+            <div class="hero-card group relative overflow-hidden rounded-[48px] border border-cyan-400/20 bg-[#080809]/90 p-6 shadow-[0_70px_120px_rgba(0,0,0,0.35)] backdrop-blur-2xl">
+              <div class="absolute inset-0 rounded-[48px] bg-[radial-gradient(circle_at_top_right,_rgba(0,255,255,0.18),_transparent_38%),radial-gradient(circle_at_bottom_left,_rgba(157,0,255,0.16),_transparent_40%)]"></div>
+              <div class="relative flex flex-col items-center gap-6">
+                <div class="avatar-ring relative flex h-64 w-64 items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-white/5 to-transparent shadow-[0_40px_120px_rgba(0,255,255,0.12)]">
+                  <div class="h-40 w-40 rounded-full border border-cyan-300/20 bg-[#050505] shadow-[0_0_50px_rgba(0,255,255,0.3)]"></div>
+                </div>
+                <div class="text-center space-y-2">
+                  <p class="text-sm uppercase tracking-[0.35em] text-slate-400">Wilson Ndungu</p>
+                  <h2 class="text-2xl font-bold tracking-tight text-white">Cyberpunk Systems</h2>
+                  <p id="hero-role" class="text-sm uppercase tracking-[0.35em] text-cyan-200">Computer Science Student</p>
+                </div>
+                <div class="grid w-full gap-4 sm:grid-cols-2">
+                  <div class="rounded-3xl border border-white/10 bg-[#0d0d0f]/90 p-4 text-center">
+                    <p class="text-2xl font-semibold text-cyan-300">Thika</p>
+                    <p class="text-xs uppercase tracking-[0.28em] text-slate-400">Current study</p>
+                  </div>
+                  <div class="rounded-3xl border border-white/10 bg-[#0d0d0f]/90 p-4 text-center">
+                    <p class="text-2xl font-semibold text-purple-300">Research Code</p>
+                    <p class="text-xs uppercase tracking-[0.28em] text-slate-400">Mobile Dev</p>
+                  </div>
+                </div>
+              </div>
+              <div class="hud-panel absolute -left-10 top-16 hidden h-24 w-32 rounded-3xl border border-cyan-300/20 bg-[#050505]/70 p-4 text-[11px] text-slate-300 shadow-[0_20px_80px_rgba(0,255,255,0.15)] lg:block">
+                <p class="text-xs uppercase tracking-[0.3em] text-cyan-200">SYSTEM</p>
+                <p class="mt-2 text-sm font-bold text-white">Performance</p>
+                <div class="mt-3 h-2 w-full rounded-full bg-white/10">
+                  <div class="h-full w-5/6 rounded-full bg-cyan-400/80"></div>
+                </div>
+              </div>
+              <div class="hud-panel absolute right-4 bottom-8 hidden h-28 w-28 rounded-full border border-purple-400/30 bg-[#050505]/70 p-3 text-[10px] text-slate-300 shadow-[0_20px_100px_rgba(157,0,255,0.12)] lg:block">
+                <span class="block text-xs uppercase tracking-[0.35em] text-purple-200">AI</span>
+                <p class="mt-2 text-2xl font-semibold text-white">+21%</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section-container">
+        <div class="section-header">
+          <p class="section-label">About Me</p>
+          <h2 class="section-title">Building the next generation of modern digital products.</h2>
+        </div>
+        <div class="grid gap-8 lg:grid-cols-[0.85fr_0.95fr]">
+          <div class="space-y-6 rounded-[32px] border border-white/10 bg-[#060607]/80 p-8 shadow-[0_30px_120px_rgba(0,0,0,0.3)] backdrop-blur-2xl">
+            <p class="text-slate-300 leading-relaxed">I am Wilson Ndungu, a highly ambitious Computer Science student from Thika Technical Institute with a passion for building polished software experiences. I combine mobile development expertise, UI/UX design clarity, and networking fundamentals to deliver future-ready products and interfaces.</p>
+            <ul class="space-y-3 text-sm text-slate-300">
+              <li class="flex items-start gap-3"><span class="mt-1 inline-block h-2 w-2 rounded-full bg-cyan-400"></span>Continuous learning in software engineering, AI, cybersecurity, UI/UX, and mobile development.</li>
+              <li class="flex items-start gap-3"><span class="mt-1 inline-block h-2 w-2 rounded-full bg-purple-400"></span>Practical experience from Research Code Academy and certificate programs in UI/UX, programming, and DDCN.</li>
+              <li class="flex items-start gap-3"><span class="mt-1 inline-block h-2 w-2 rounded-full bg-sky-300"></span>Motivated by innovation, elegant systems, and creating interfaces that feel intuitive and futuristic.</li>
+            </ul>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="glass-card">
+              <p class="text-4xl font-bold text-cyan-300" data-target="28">0</p>
+              <p class="mt-2 text-sm uppercase tracking-[0.25em] text-slate-400">Certifications Earned</p>
+            </div>
+            <div class="glass-card">
+              <p class="text-4xl font-bold text-purple-300" data-target="12">0</p>
+              <p class="mt-2 text-sm uppercase tracking-[0.25em] text-slate-400">Projects Completed</p>
+            </div>
+            <div class="glass-card">
+              <p class="text-4xl font-bold text-sky-300" data-target="18">0</p>
+              <p class="mt-2 text-sm uppercase tracking-[0.25em] text-slate-400">Technologies Learned</p>
+            </div>
+            <div class="glass-card">
+              <p class="text-4xl font-bold text-white" data-target="120">0</p>
+              <p class="mt-2 text-sm uppercase tracking-[0.25em] text-slate-400">Learning Hours</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="education" class="section-container">
+        <div class="section-header">
+          <p class="section-label">Education</p>
+          <h2 class="section-title">Timeline of knowledge, training, and certificates.</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div>
+              <p class="timeline-title">Thika Technical Institute</p>
+              <p class="timeline-subtitle">Diploma in Computer Science</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div>
+              <p class="timeline-title">Research Code Academy</p>
+              <p class="timeline-subtitle">Mobile Development</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div>
+              <p class="timeline-title">Mahanm International College HQ</p>
+              <p class="timeline-subtitle">UI/UX Design Certificate</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div>
+              <p class="timeline-title">Mahanm International College HQ</p>
+              <p class="timeline-subtitle">Computer Programming Certificate</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div>
+              <p class="timeline-title">Internet Society of Kenya</p>
+              <p class="timeline-subtitle">DDCN Certificate</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="section-container">
+        <div class="section-header">
+          <p class="section-label">Skills</p>
+          <h2 class="section-title">Technical mastery across development, design, and networking.</h2>
+        </div>
+        <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div class="skill-card">
+            <h3>Frontend</h3>
+            <p>HTML · CSS · JavaScript · Responsive Design</p>
+            <div class="skill-bar"><span style="width: 85%"></span></div>
+          </div>
+          <div class="skill-card">
+            <h3>Mobile Development</h3>
+            <p>Flutter · Android Development</p>
+            <div class="skill-bar"><span style="width: 78%"></span></div>
+          </div>
+          <div class="skill-card">
+            <h3>Programming</h3>
+            <p>JavaScript · Python · Java</p>
+            <div class="skill-bar"><span style="width: 80%"></span></div>
+          </div>
+          <div class="skill-card">
+            <h3>UI/UX</h3>
+            <p>Figma · Wireframing · Prototyping · User Research</p>
+            <div class="skill-bar"><span style="width: 82%"></span></div>
+          </div>
+          <div class="skill-card">
+            <h3>Networking</h3>
+            <p>DDCN · TCP/IP · Routing · Network Fundamentals</p>
+            <div class="skill-bar"><span style="width: 73%"></span></div>
+          </div>
+          <div class="skill-card">
+            <h3>Tools</h3>
+            <p>Git · GitHub · VS Code</p>
+            <div class="skill-bar"><span style="width: 88%"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section-container">
+        <div class="section-header">
+          <p class="section-label">Projects</p>
+          <h2 class="section-title">Premium showcase of modern web, mobile, and interface design.</h2>
+        </div>
+        <div class="flex flex-wrap gap-3 mb-8">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="web">Web Apps</button>
+          <button class="filter-btn" data-filter="mobile">Mobile Apps</button>
+          <button class="filter-btn" data-filter="uiux">UI/UX Designs</button>
+          <button class="filter-btn" data-filter="academic">Academic Projects</button>
+        </div>
+        <div class="grid gap-6 xl:grid-cols-3">
+          <article class="project-card" data-category="web">
+            <div class="project-image"></div>
+            <div class="project-content">
+              <h3>Portofolio</h3>
+              <p>Futuristic portfolio website built with premium motion, neon gradients, and cyberpunk storytelling.</p>
+              <div class="project-meta">HTML · CSS · JavaScript · Three.js</div>
+              <div class="project-actions">
+                <a href="https://github.com/Winky254y/Portofolio" class="link-btn" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="#" class="link-btn">Live Demo</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card" data-category="web">
+            <div class="project-image"></div>
+            <div class="project-content">
+              <h3>Chamnex001</h3>
+              <p>Dynamic brand landing page with glowing layouts, fast interactions, and a clean landing experience.</p>
+              <div class="project-meta">HTML · CSS · JavaScript · Vercel</div>
+              <div class="project-actions">
+                <a href="https://github.com/Winky254y/Chamnex001" class="link-btn" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="https://chamnex001.vercel.app" class="link-btn" target="_blank" rel="noreferrer">Live Demo</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card" data-category="web">
+            <div class="project-image"></div>
+            <div class="project-content">
+              <h3>supreme</h3>
+              <p>E-commerce-inspired interface with immersive hero visuals and refined product presentation.</p>
+              <div class="project-meta">HTML · CSS · JavaScript · UX</div>
+              <div class="project-actions">
+                <a href="https://github.com/Winky254y/supreme" class="link-btn" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="https://supreme-henna.vercel.app" class="link-btn" target="_blank" rel="noreferrer">Live Demo</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card" data-category="uiux">
+            <div class="project-image"></div>
+            <div class="project-content">
+              <h3>GLow</h3>
+              <p>High-contrast brand experience with polished typography and futuristic interface styling.</p>
+              <div class="project-meta">HTML · CSS · Design · Vercel</div>
+              <div class="project-actions">
+                <a href="https://github.com/Winky254y/GLow" class="link-btn" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="https://g-low.vercel.app" class="link-btn" target="_blank" rel="noreferrer">Live Demo</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card" data-category="web">
+            <div class="project-image"></div>
+            <div class="project-content">
+              <h3>project</h3>
+              <p>Responsive dark-mode website with sleek motion and futuristic interface concepts.</p>
+              <div class="project-meta">HTML · CSS · JavaScript · Vercel</div>
+              <div class="project-actions">
+                <a href="https://github.com/Winky254y/project" class="link-btn" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="https://project-beige-phi-77.vercel.app" class="link-btn" target="_blank" rel="noreferrer">Live Demo</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card" data-category="uiux">
+            <div class="project-image"></div>
+            <div class="project-content">
+              <h3>glow-up-cosmetics-</h3>
+              <p>Cosmetics branding prototype with elegant glassmorphism, product storytelling, and premium style.</p>
+              <div class="project-meta">UI/UX · HTML · CSS · Branding</div>
+              <div class="project-actions">
+                <a href="https://github.com/Winky254y/glow-up-cosmetics-" class="link-btn" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="#" class="link-btn">Live Demo</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card" data-category="academic">
+            <div class="project-image"></div>
+            <div class="project-content">
+              <h3>learning1</h3>
+              <p>Learning project exploring modern animations, responsive layouts, and polished interaction patterns.</p>
+              <div class="project-meta">HTML · CSS · JavaScript · Practice</div>
+              <div class="project-actions">
+                <a href="https://github.com/Winky254y/learning1" class="link-btn" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="#" class="link-btn">Live Demo</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="certifications" class="section-container">
+        <div class="section-header">
+          <p class="section-label">Certifications</p>
+          <h2 class="section-title">Holographic credentials built for a modern technologist.</h2>
+        </div>
+        <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          <div class="flip-card"><div class="flip-card-inner"><div class="flip-card-front"><h3>UI/UX Design</h3><p>Certificate from Mahanm International College HQ, Nairobi</p></div><div class="flip-card-back"><span>Verified</span></div></div></div>
+          <div class="flip-card"><div class="flip-card-inner"><div class="flip-card-front"><h3>Computer Programming</h3><p>Certificate from Mahanm International College HQ, Nairobi</p></div><div class="flip-card-back"><span>Verified</span></div></div></div>
+          <div class="flip-card"><div class="flip-card-inner"><div class="flip-card-front"><h3>DDCN</h3><p>Certificate from Internet Society of Kenya</p></div><div class="flip-card-back"><span>Verified</span></div></div></div>
+          <div class="flip-card"><div class="flip-card-inner"><div class="flip-card-front"><h3>Mobile Development</h3><p>Training at Research Code Academy</p></div><div class="flip-card-back"><span>Verified</span></div></div></div>
+        </div>
+      </section>
+
+      <section id="services" class="section-container">
+        <div class="section-header">
+          <p class="section-label">Services</p>
+          <h2 class="section-title">Consulting, development and design services for ambitious teams.</h2>
+        </div>
+        <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div class="service-card"><h3>Website Development</h3><p>Modern, fast, responsive web experiences built to convert and delight users.</p></div>
+          <div class="service-card"><h3>Mobile App Development</h3><p>Premium mobile interfaces and apps crafted for Android, Flutter and cross-platform delivery.</p></div>
+          <div class="service-card"><h3>UI/UX Design</h3><p>Futuristic, user-centered design systems that satisfy business goals and visual excellence.</p></div>
+          <div class="service-card"><h3>Technical Support</h3><p>Reliable assistance for system maintenance, debugging, and launch-ready engineering.</p></div>
+          <div class="service-card"><h3>Computer Networking</h3><p>Network fundamentals, routing diagnostics and DDCN consulting for secure communications.</p></div>
+          <div class="service-card"><h3>Technology Consultation</h3><p>Strategic guidance for digital products, career growth, and futuristic technical solutions.</p></div>
+        </div>
+      </section>
+
+      <section id="why-hire" class="section-container">
+        <div class="section-header">
+          <p class="section-label">Why Hire Me</p>
+          <h2 class="section-title">An adaptable technologist with premium design, development and networking skills.</h2>
+        </div>
+        <div class="grid gap-6 lg:grid-cols-3">
+          <div class="achievement-card"><h3>Fast Learner</h3><p>Quickly adapts to new frameworks, tools and ideas to stay at the leading edge.</p></div>
+          <div class="achievement-card"><h3>Modern Technology</h3><p>Strong skills in frontend, mobile development, Python, Java and software architecture.</p></div>
+          <div class="achievement-card"><h3>Design Mindset</h3><p>UI/UX knowledge that turns complex products into intuitive experiences.</p></div>
+          <div class="achievement-card"><h3>Networking Knowledge</h3><p>Experience with DDCN, routing, TCP/IP and network fundamentals for reliable systems.</p></div>
+          <div class="achievement-card"><h3>Problem Solver</h3><p>Enjoys solving hard technical challenges with elegant, actionable solutions.</p></div>
+          <div class="achievement-card"><h3>Future Focused</h3><p>Builds with scalability, innovation and premium detail in mind.</p></div>
+        </div>
+      </section>
+
+      <section id="testimonials" class="section-container">
+        <div class="section-header">
+          <p class="section-label">Testimonials</p>
+          <h2 class="section-title">Placeholder recommendations that fit a premium portfolio.</h2>
+        </div>
+        <div class="grid gap-6 md:grid-cols-3">
+          <div class="testimonial-card"><p>"William delivers crisp, polished interfaces with a strong technical foundation. A professional presence on every project."</p><span>— Future Employer</span></div>
+          <div class="testimonial-card"><p>"His energy for learning and practical problem-solving makes him ideal for ambitious development teams."</p><span>— Design Lead</span></div>
+          <div class="testimonial-card"><p>"A thoughtful, modern developer with strong UI/UX instincts and a futuristic vision."</p><span>— Product Mentor</span></div>
+        </div>
+      </section>
+
+      <section id="contact" class="section-container">
+        <div class="section-header">
+          <p class="section-label">Contact</p>
+          <h2 class="section-title">Let’s build something futuristic together.</h2>
+        </div>
+        <div class="grid gap-8 lg:grid-cols-[0.85fr_1fr]">
+          <div class="space-y-6 rounded-[32px] border border-white/10 bg-[#060607]/80 p-8 shadow-[0_30px_120px_rgba(0,0,0,0.3)] backdrop-blur-2xl">
+            <div class="space-y-4">
+              <div><p class="text-xs uppercase tracking-[0.28em] text-cyan-300">Email</p><p class="text-lg font-semibold text-white">wilson.ndungu@example.com</p></div>
+              <div><p class="text-xs uppercase tracking-[0.28em] text-purple-300">Phone</p><p class="text-lg font-semibold text-white">0705792140</p></div>
+              <div><p class="text-xs uppercase tracking-[0.28em] text-sky-300">Location</p><p class="text-lg font-semibold text-white">Thika, Kenya</p></div>
+            </div>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <a href="#" class="contact-pill">LinkedIn</a>
+              <a href="#" class="contact-pill">GitHub</a>
+            </div>
+          </div>
+          <form class="contact-form rounded-[32px] border border-white/10 bg-[#060607]/80 p-8 shadow-[0_30px_120px_rgba(0,0,0,0.3)] backdrop-blur-2xl">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <input type="text" placeholder="Your Name" />
+              <input type="email" placeholder="Your Email" />
+            </div>
+            <input type="text" placeholder="Subject" />
+            <textarea rows="5" placeholder="Message"></textarea>
+            <button type="submit" class="btn-primary mt-4">Send Message</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/10 bg-[#070707]/80 px-6 py-10 text-slate-400 sm:px-10 lg:px-14">
+      <div class="container mx-auto flex flex-col gap-6 lg:flex-row lg:justify-between lg:items-center">
+        <div>
+          <p class="text-sm uppercase tracking-[0.35em] text-cyan-300">Wilson Ndungu</p>
+          <p class="mt-2 text-sm">Designed for recruiters and clients who want a future-ready digital presence.</p>
+        </div>
+        <div class="flex flex-wrap gap-4 text-sm text-slate-400">
+          <a href="#hero" class="hover:text-cyan-200 transition">Home</a>
+          <a href="#about" class="hover:text-cyan-200 transition">About</a>
+          <a href="#projects" class="hover:text-cyan-200 transition">Projects</a>
+          <a href="#contact" class="hover:text-cyan-200 transition">Contact</a>
+        </div>
+      </div>
+      <div class="mt-8 text-xs text-slate-500 text-center">© 2026 Wilson Ndungu. All rights reserved.</div>
+    </footer>
+  </body>
+</html>
